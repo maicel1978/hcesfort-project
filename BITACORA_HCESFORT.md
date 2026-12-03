@@ -177,3 +177,45 @@ No asumir que una aplicación denominada local procesa todo localmente: comproba
 
 **Intervención del responsable**
 - No se requiere compartir microdatos. Para continuar el cierre basta aportar el diccionario/ficha de variables de ENGIH 2018 que acompañó a `Sociodemograficas_e_ingresos.xlsx`, o confirmar que no se dispone de ese material y autorizar una consulta documental al BCRD/ONE.
+
+
+### 2026-12-03 — F1-DOC.2: ampliación de búsqueda en fuentes oficiales
+
+**Estado:** Pendiente / No demostrado. La búsqueda pública adicional no encontró un diccionario que vincule directamente el campo de microdatos `quintil` con la clasificación publicada.
+
+**Hechos realizados**
+- Reabierta la fuente primaria oficial del BCRD, *ENGIH 2018: Principales resultados y síntesis metodológica* (marzo de 2020), y contrastados los apartados pertinentes:
+  - La sección I.3.1.1 (p. 52) describe los grupos del 20% de hogares ordenados por ingreso corriente mensual per cápita.
+  - La sección I.4.1 (pp. 62–63) vuelve a identificar explícitamente la clasificación como «quintil de ingreso per cápita del hogar» y aclara que cada quintil contiene el 20% de los hogares.
+  - La ficha técnica (p. 77) indica que los factores de expansión se calculan a nivel de hogares.
+- Se buscaron en los sitios públicos del BCRD y de la ONE diccionarios, metadatos y fichas de microdatos ENGIH 2018. No apareció un diccionario específico que identifique el campo `quintil` del archivo `Sociodemograficas_e_ingresos.xlsx`.
+- Se confirmó en el script original que `quintil` se importa desde la hoja `Base` del archivo sociodemográfico; el comentario indica que venía calculado en la encuesta, pero no documenta su fórmula ni la regla de asignación.
+- Se examinó también la referencia divulgativa del BCRD de 2018 que habla de quintiles según niveles de recursos/gasto. No sustituye la definición estadística explícita de la publicación metodológica final y no identifica el campo de microdatos; no se usa para resolver la correspondencia.
+
+**Evidencia**
+- Publicación oficial BCRD, ENGIH 2018, p. 52 y secciones I.3.1.1/I.4.1, pp. 62–63: https://cdn.bancentral.gov.do/documents/estadisticas/encuesta-de-gastos-e-ingresos/documents/ENGIH_2018.pdf
+- Resultado textual de la tabla de la p. 63: quintil de ingreso per cápita del hogar y distribución de hogares/personas: https://cdn.bancentral.gov.do/documents/estadisticas/encuesta-de-gastos-e-ingresos/documents/ENGIH_2018.pdf?v=1594425600131#page=63
+- Ficha técnica BCRD, p. 77: https://cdn.bancentral.gov.do/documents/estadisticas/encuesta-de-gastos-e-ingresos/documents/ENGIH_2018.pdf?v=1584030541423#page=77
+- Script original de importación: https://github.com/maicel1978/analisis_ENGIH2018/blob/main/scripts/01_import.R
+- Nota consolidada: docs/F1-DOC-1-QUINTIL-ENGIH2018.md
+
+**Límites**
+- La definición oficial publicada como quintil de ingreso corriente mensual per cápita del hogar está **Verificada**.
+- La correspondencia exacta entre esa clasificación publicada y la columna `quintil` del archivo sociodemográfico sigue **No demostrada**.
+- La publicación indica clasificación de hogares y ponderadores a nivel de hogares, pero no describe cómo se codificó/trasladó el quintil a cada registro individual del archivo sociodemográfico.
+- No se accedió a microdatos ni a archivos locales, no se ejecutó R y no se modificó código.
+- La búsqueda pública no demuestra que el diccionario no exista; solo que no se localizó en las fuentes consultadas.
+
+**Decisiones**
+- Mantener la etiqueta y el código sin cambios hasta disponer de evidencia directa del campo.
+- No describir `quintil` como quintil de gasto. La publicación metodológica final define los quintiles publicados por ingreso corriente mensual per cápita.
+- No dar por validada semánticamente la columna importada solo por compartir el nombre o el concepto.
+- Mantener separadas la definición conceptual publicada y la identidad del campo de microdatos.
+
+**Siguiente tarea prioritaria**
+- F1-DOC.2 — Obtener el diccionario/ficha de variables que acompañó a `Sociodemograficas_e_ingresos.xlsx`, la sintaxis oficial que creó `quintil`, o una confirmación documental del BCRD/ONE que identifique expresamente ese campo.
+- Criterio de finalización: evidencia directa del nombre del campo, variable de ordenamiento, medida per cápita, unidad/población de referencia, ponderación y regla de asignación a hogares/personas. Si no existe, registrar la limitación como no resoluble documentalmente y acordar una descripción provisional sin inferir el significado.
+- Una vez obtenido el diccionario, verificar en el entorno autorizado que el valor de `quintil` sea constante entre los miembros del mismo hogar. No compartir microdatos.
+
+**Intervención del responsable**
+- Para avanzar, basta aportar el diccionario/ficha no sensible que acompañó al archivo o confirmar que no se conserva. No enviar el archivo de microdatos.
