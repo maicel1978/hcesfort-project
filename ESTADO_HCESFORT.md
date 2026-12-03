@@ -1,7 +1,7 @@
 # HCESfort — Estado del proyecto
 
 **Corte:** 2026-12-03  
-**Estado global:** F0.1 reconstrucción documental prácticamente cerrada, con una limitación explícita en la inspección de ramas. La reproducción ENGIH aún no está cerrada. Este estado no certifica validez científica ni estabilidad de una versión liberada.
+**Estado global:** F0.1 reconstrucción documental cerrada, incluida la comparación de las ramas actuales de los tres repositorios técnicos. La reproducción ENGIH aún no está cerrada. La definición conceptual del quintil oficial está documentada, pero la correspondencia exacta con el campo de microdatos `quintil` sigue pendiente. Este estado no certifica validez científica ni estabilidad de una versión liberada.
 
 ## 1. Mapa de repositorios
 
@@ -49,11 +49,15 @@ La visibilidad pública exige revisar cuidadosamente cualquier contenido nuevo a
 
 El commit [`ad5be7b`](https://github.com/maicel1978/hcesfort/commit/ad5be7b6e6d14f7e1f19fdfb52ede8e28feb2ef8) puede inducir a pensar, por su mensaje, que la tabla de erratas quedó resuelta. La inspección de su diff mostró cambios en el handoff/roadmap, pero no la incorporación de la tabla. El contenido vigente del roadmap mantiene 12c.15 pendiente. Por tanto, no se considera completada.
 
-### Ramas y alcance de la revisión
+### Ramas y alcance de la revisión (comparación completada el 2026-12-03)
 
-- La rama `claude/awesome-fermi-oxv0vv` coincide con `main` en ambos repositorios.
-- Se compararon algunas ramas adicionales; las consultadas no mostraron commits exclusivos por delante de `main`.
-- **No se inspeccionaron exhaustivamente todas las ramas.** No se afirma que no exista trabajo aislado o no integrado en otras ramas. Esta limitación queda registrada y no invalida los hechos verificados en `main`.
+Se compararon contra `main` todas las ramas devueltas por el inventario de GitHub en esta revisión:
+
+- **`hcesfort`:** 50 ramas de trabajo comparadas; ninguna está por delante de `main` (ahead = 0). `claude/awesome-fermi-oxv0vv` es idéntica a `main`; las restantes están detrás.
+- **`hcesfort.engih2018`:** 17 ramas de trabajo comparadas; ninguna está por delante de `main` (ahead = 0). `claude/awesome-fermi-oxv0vv` es idéntica a `main`; las restantes están detrás.
+- **`analisis_ENGIH2018`:** `claude/intelligent-cori-3aev98` está 2 commits por delante de `main`. El diff añade las 21 tablas de etapas de A1, su `LEEME.txt` y el script exportador. El README de aceptación del adaptador documenta expresamente esta rama como fuente histórica de A1 y la decisión de no fusionarla en `main`.
+
+**Conclusión:** no se encontró trabajo de implementación pendiente de integrar en las ramas actuales de los dos repositorios técnicos. La única rama adelantada pertenece al análisis original y contiene evidencia histórica de A1 que debe permanecer separada; no es una rama de desarrollo del paquete. La comparación se refiere a las ramas existentes y devueltas por GitHub el 2026-12-03, no a ramas eliminadas ni a repositorios externos.
 
 ## 3. Separación de tipos de evidencia
 
@@ -73,11 +77,11 @@ El commit [`ad5be7b`](https://github.com/maicel1978/hcesfort/commit/ad5be7b6e6d1
 
 ## 5. Próximos pasos
 
-1. **Render y revisión de informes reales:** el responsable ejecuta ambos informes en su entorno autorizado; después se revisan los artefactos y sus resultados, sin transferir microdatos.
-2. **Definición del quintil:** localizar documentación de la ONE que aclare la construcción y unidad de análisis de `QUINTIL`; mantenerlo abierto hasta contar con fuente.
-3. **Tabla 12c.15:** construirla a partir de los archivos de `acceptance-results/step2/`, comprobando contenido y riesgo de divulgación de celdas pequeñas. No copiar esos archivos al repositorio público.
-4. **Cierre de reproducción ENGIH:** solo cuando se hayan revisado los informes reales, aclarado la definición del quintil y completado la tabla de erratas, o documentado formalmente cualquier limitación aceptada.
-5. **Transición a validación científica independiente:** preparar revisión de decisiones metodológicas de mayor impacto; no confundirla con reproducción ni con pruebas del software.
+1. **QUINTIL — correspondencia del campo:** la publicación oficial del BCRD define los quintiles de ENGIH 2018 como quintiles de ingreso corriente mensual per cápita del hogar (secciones I.3.1.1 e I.4.1, pp. 52 y 62–63). El análisis original importa `quintil` ya calculado desde `Sociodemograficas_e_ingresos.xlsx`, pero su informe de factibilidad lo llamó «quintil de gasto». Falta un diccionario o metadato que vincule explícitamente el campo con la clasificación publicada. Mantener la correspondencia exacta como **Pendiente**. Evidencia y evaluación: [F1-DOC.1](docs/F1-DOC-1-QUINTIL-ENGIH2018.md).
+2. **Tabla 12c.15:** su especificación está preparada en [SPEC-12C15](docs/SPEC-12C15-TABLA-ERRATAS.md). Construirla desde los archivos agregados de `acceptance-results/step2/` del adaptador privado, comprobando trazabilidad, correspondencia con el informe entregado y riesgo de divulgación. No copiar esos archivos al repositorio público.
+3. **Informes reales:** el responsable los revisará en su entorno autorizado cuando pueda hacerlo con calma. No solicitar ni transferir microdatos; revisar después solo artefactos y observaciones no sensibles.
+4. **Cierre de reproducción ENGIH:** cuando se hayan revisado los informes, aclarado o documentado la limitación de `QUINTIL` y completado 12c.15, o se haya justificado formalmente cualquier limitación aceptada.
+5. **Validación científica independiente:** después, preparar una revisión focalizada de decisiones metodológicas de mayor impacto. No confundirla con reproducción ni con pruebas del software.
 
 No iniciar una nueva implementación mientras no se cierre la reproducción, salvo que la revisión encuentre un defecto que requiera una corrección justificada y trazable.
 
@@ -86,6 +90,8 @@ No iniciar una nueva implementación mientras no se cierre la reproducción, sal
 - 2026-12-03: reconstrucción de estado posterior al handoff; se revisaron documentación del núcleo y del adaptador, resultados de aceptación del paso 2, roadmap y commits pertinentes.
 - Se confirmó A4 como aceptación histórica documentada: 53/53 el 2026-11-21; resultados agregados conservados en el adaptador privado.
 - Se confirmó que 12c.15 sigue pendiente: el diff de `ad5be7b` no incorpora la tabla y el roadmap vigente no la marca como completada.
-- Se registró como pendiente el render/revisión de los informes con microdatos reales y la definición documentada de `QUINTIL`.
-- Se comparó la rama del handoff con `main` y algunas ramas adicionales; la revisión de ramas no fue exhaustiva.
+- Se registró como pendiente la revisión de los informes con microdatos reales y la correspondencia exacta del campo `QUINTIL`; la definición conceptual oficial como quintil de ingreso per cápita sí quedó verificada.
+- Se compararon todas las ramas actuales devueltas por GitHub en los tres repositorios técnicos: 50 ramas de trabajo en `hcesfort`, 17 en el adaptador y la rama histórica de A1 en `analisis_ENGIH2018`. Ninguna rama de los dos repositorios técnicos está por delante de `main`; la rama de A1 está dos commits por delante y su contenido está documentado como evidencia histórica intencionadamente no fusionada.
+- Se contrastó la definición de quintiles de la publicación oficial ENGIH 2018 con el uso del campo `quintil` en el análisis original. La definición publicada es ingreso per cápita; la correspondencia exacta del campo aún no tiene diccionario/metadato directo.
+- Se crearon `docs/F1-DOC-1-QUINTIL-ENGIH2018.md` y `docs/SPEC-12C15-TABLA-ERRATAS.md` en el repositorio de coordinación.
 - No se modificó código de los repositorios técnicos, no se ejecutaron pruebas R y no se accedió ni se copiaron microdatos durante esta revisión.
