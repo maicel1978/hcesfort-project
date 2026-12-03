@@ -1,99 +1,91 @@
 # HCESfort — Estado del proyecto
 
 **Corte:** 2026-12-03  
-**Estado global:** Reconstrucción inicial; no es una certificación de estabilidad ni de validez científica.
+**Estado global:** F0.1 reconstrucción documental prácticamente cerrada, con una limitación explícita en la inspección de ramas. La reproducción ENGIH aún no está cerrada. Este estado no certifica validez científica ni estabilidad de una versión liberada.
 
 ## 1. Mapa de repositorios
 
 | Repositorio | Función | Visibilidad observada | Estado/observación |
 |---|---|---|---|
-| [hcesfort](https://github.com/maicel1978/hcesfort) | Núcleo R genérico | Público | README lo declara experimental y previo a primera versión. |
-| [hcesfort.engih2018](https://github.com/maicel1978/hcesfort.engih2018) | Adaptador y aceptación ENGIH 2018 | Privado | Las pruebas de aceptación requieren `ENGIH2018_DATA`; se omiten en CI si no está configurada. |
-| [analisis_ENGIH2018](https://github.com/maicel1978/analisis_ENGIH2018) | Análisis original | Público | Referencia histórica, fuente de decisiones y comparador; no es verdad metodológica automática. |
-| [hcesfort-project](https://github.com/maicel1978/hcesfort-project) | Coordinación | Público | Repositorio creado; rama `main`. Contiene plan, estado e instrucciones de continuidad. |
+| [hcesfort](https://github.com/maicel1978/hcesfort) | Núcleo R genérico | Público | Experimental, previo a primera versión y pendiente de revisión externa. |
+| [hcesfort.engih2018](https://github.com/maicel1978/hcesfort.engih2018) | Adaptador y aceptación ENGIH 2018 | Privado | La aceptación con microdatos requiere `ENGIH2018_DATA`; no se ejecuta en CI cuando falta. |
+| [analisis_ENGIH2018](https://github.com/maicel1978/analisis_ENGIH2018) | Análisis original | Público | Comparador histórico y fuente de decisiones; no es verdad metodológica automática. |
+| [hcesfort-project](https://github.com/maicel1978/hcesfort-project) | Coordinación | Público | Fuente persistente de plan, estado y continuidad. |
 
-La visibilidad y la rama del repositorio de coordinación se comprobaron el 2026-12-03. La visibilidad pública exige revisar cuidadosamente cualquier contenido nuevo antes de publicarlo.
+La visibilidad pública exige revisar cuidadosamente cualquier contenido nuevo antes de publicarlo. No incluir microdatos, resultados identificables, credenciales ni información sensible en este repositorio.
 
-## 2. Hechos comprobados en esta revisión
-
-### Repositorio de coordinación
-- Existe en GitHub como `maicel1978/hcesfort-project`.
-- La rama observada es `main`.
-- Antes de esta actualización contenía `PLAN_HCESFORT.md`, `ESTADO_HCESFORT.md` e `INICIO_NUEVA_SESION.md`.
-- Esta actualización corrige la referencia obsoleta a que el repositorio estaba por crear y añade un README de navegación.
+## 2. Reconstrucción F0.1
 
 ### Núcleo
-- El README describe HCESfort como paquete experimental, anterior a su primera liberación y pendiente de revisión externa.
-- El README declara limitaciones importantes de interpretación: resultados a nivel de hogares, ingesta aparente sin ajuste a ingesta usual y uso como cifras de cribado/comparación de escenarios, no como prevalencias de inadecuación.
-- El README remite a `docs/roadmap.md` y `docs/specification.md`.
 
-Fuentes:
-- https://github.com/maicel1978/hcesfort
-- https://github.com/maicel1978/hcesfort/blob/main/docs/roadmap.md
-- https://github.com/maicel1978/hcesfort/blob/main/docs/specification.md
+- Último commit localizado en `main`: [`d6d319f`](https://github.com/maicel1978/hcesfort/commit/d6d319fedd15fe9ba117b22145e322cd3a25f0cc), del 2026-11-21.
+- El handoff del 2026-11-21 enumeraba como pendientes el render/revisión de informes con microdatos reales, la tabla de erratas 12c.15, la definición/fuente del quintil y la procedencia de `GRUPO_REGION`.
+- El README mantiene las limitaciones de interpretación: resultados a nivel de hogares, ingesta aparente sin ajuste a ingesta usual y no interpretación como prevalencias de inadecuación.
+- El roadmap documenta la preparación de informes y las tareas 12c.14/12c.15. La tabla de erratas 12c.15 continúa sin completarse.
 
-### Adaptador
-- No incluye microdatos.
-- La aceptación se ejecuta cuando `ENGIH2018_DATA` está configurada; el README indica que en CI se omite cuando no está configurada.
-- El procedimiento documentado compara etapas y genera resultados de comparación y `sessionInfo()`.
+### Adaptador ENGIH 2018
 
-Fuente:
-- https://github.com/maicel1978/hcesfort.engih2018
+- Último commit localizado en `main`: [`ff797b0`](https://github.com/maicel1978/hcesfort.engih2018/commit/ff797b01ea3b91345afee4d718c45b67001ee4a8), del 2026-11-21.
+- **A4 — Verificado históricamente:** el README de [acceptance-results/step2](https://github.com/maicel1978/hcesfort.engih2018/tree/main/acceptance-results/step2) registra la ejecución con microdatos ENGIH del 2026-11-21: 53/53 pruebas superadas en el commit `10f77c2`. Los 23 archivos de resultados agregados se conservaron mediante `c8fcd78`.
+- Esta evidencia acredita aquella ejecución documentada; no demuestra por sí sola una nueva ejecución sobre el estado actual ni sustituye la revisión de los informes finales.
+- Los resultados conservados son agregados, no microdatos. Algunas colas de revisión pueden contener recuentos pequeños (uno o dos hogares); no reproducir su contenido en el repositorio público.
+- La aceptación está condicionada a la disponibilidad local de `ENGIH2018_DATA`; CI no demuestra por sí misma la aceptación con microdatos reales.
 
-### Análisis original
-- Contiene una cadena reproducible de análisis, informes y manual técnico.
-- Su README documenta cifras de control y procedimientos para reproducir el análisis.
-- Debe utilizarse como comparador histórico y fuente documental, no como patrón infalible.
+### Etiquetas, informes y decisiones pendientes
 
-Fuente:
-- https://github.com/maicel1978/analisis_ENGIH2018
+| Hito | Estado | Evidencia/observación |
+|---|---|---|
+| A4, aceptación del paso 2 | **Verificado** históricamente | 53/53 en la ejecución documentada del 2026-11-21; resultados agregados conservados. |
+| 12c.14a, etiquetas | **Verificado** | Etiquetas bilingües incorporadas. |
+| 12c.14b, preparación de informes | **Verificado** | Preparación de informes incorporada en el adaptador. |
+| 12c.14c, render con encuesta sintética | **Verificado como documentado** | Los dos informes se probaron con encuesta sintética; no se volvieron a ejecutar en esta revisión. |
+| `GRUPO_REGION` | **Verificado** | Texto con cuatro valores: Este, Gran Santo Domingo, Norte o Cibao, Sur. |
+| Etiqueta «Quintil de gasto» | **Verificado** | La denominación está incorporada. |
+| Naturaleza per cápita/fuente de `QUINTIL` | **Pendiente** | Falta documentación de la ONE que confirme la definición. |
+| Render y revisión de ambos informes con microdatos reales | **Pendiente** | Debe ejecutarlo el responsable en su entorno autorizado; no se solicitarán ni copiarán microdatos a servicios externos. |
+| 12c.15, tabla de erratas | **Pendiente** | El roadmap vigente no la marca como completada. |
 
-### Handoff del 21-11-2026
-El `docs/handoff.md` del núcleo indica que quedaban por hacer, entre otros:
-- renderizar y revisar los informes con microdatos reales;
-- completar la tabla de erratas;
-- aclarar la definición/fuente del quintil de gasto;
-- documentar la procedencia de `GRUPO_REGION`.
+### Comprobación específica de 12c.15
 
-**Importante:** son pendientes declarados en ese handoff, no necesariamente pendientes actuales. Debe comprobarse si hubo cambios posteriores.
+El commit [`ad5be7b`](https://github.com/maicel1978/hcesfort/commit/ad5be7b6e6d14f7e1f19fdfb52ede8e28feb2ef8) puede inducir a pensar, por su mensaje, que la tabla de erratas quedó resuelta. La inspección de su diff mostró cambios en el handoff/roadmap, pero no la incorporación de la tabla. El contenido vigente del roadmap mantiene 12c.15 pendiente. Por tanto, no se considera completada.
 
-Fuente:
-- https://github.com/maicel1978/hcesfort/blob/main/docs/handoff.md
+### Ramas y alcance de la revisión
 
-## 3. No demostrado todavía
+- La rama `claude/awesome-fermi-oxv0vv` coincide con `main` en ambos repositorios.
+- Se compararon algunas ramas adicionales; las consultadas no mostraron commits exclusivos por delante de `main`.
+- **No se inspeccionaron exhaustivamente todas las ramas.** No se afirma que no exista trabajo aislado o no integrado en otras ramas. Esta limitación queda registrada y no invalida los hechos verificados en `main`.
 
-- Que los hitos A1–A4 estén respaldados por toda la evidencia primaria necesaria.
-- Que la aceptación completa del adaptador se haya ejecutado recientemente con los microdatos autorizados.
-- Que ambos informes finales hayan sido revisados por el responsable con microdatos reales.
-- Que las decisiones del quintil de gasto y `GRUPO_REGION` hayan sido resueltas después del handoff.
-- Que la metodología haya recibido validación científica independiente.
-- Que el paquete esté listo para CRAN, rOpenSci o JOSS.
-- Que las pruebas reportadas históricamente correspondan al estado actual de las ramas principales.
+## 3. Separación de tipos de evidencia
 
-## 4. Riesgos/prioridades iniciales
+- **Reproducción histórica:** A4 tiene evidencia documentada de una ejecución con microdatos el 2026-11-21 (53/53).
+- **Reproducción pendiente:** falta renderizar y revisar ambos informes finales con microdatos reales.
+- **Validación técnica:** los resultados históricos de pruebas/checks no equivalen a una ejecución nueva sobre el estado actual.
+- **Validación científica independiente:** no iniciada. La coincidencia con el análisis original no demuestra por sí sola validez metodológica.
 
-1. **Desfase documental:** los handoffs y roadmaps pueden no reflejar cambios posteriores.
-2. **Confusión CI/aceptación:** CI verde no implica que la aceptación con microdatos haya corrido.
-3. **Reproducción vs validez:** coincidencia con el análisis original no demuestra corrección metodológica.
-4. **Decisiones sin fuente:** no cerrar decisiones sobre quintiles, regiones, denominadores o umbrales sin fuente y justificación.
-5. **Contexto sensible:** no copiar microdatos ni credenciales a repositorios de coordinación o servicios externos.
+## 4. Riesgos y criterios
 
-## 5. Siguiente tarea
+1. **CI frente a aceptación real:** CI verde no implica que las pruebas de aceptación con microdatos se hayan ejecutado.
+2. **Reproducción frente a validez:** reproducir el análisis original no demuestra que sus decisiones sean metodológicamente correctas.
+3. **Definiciones sin fuente:** no cerrar la definición de quintiles ni otras decisiones metodológicas sin documentación y justificación.
+4. **Resultados agregados sensibles:** revisar el riesgo de divulgación de celdas pequeñas antes de compartir resultados, incluso si no contienen microdatos individuales.
+5. **Alcance de ramas:** la inspección no fue exhaustiva; evitar afirmaciones absolutas sobre todo el trabajo no integrado.
+6. **Protección de datos:** no copiar microdatos ni credenciales a repositorios públicos o servicios externos.
 
-**Tarea F0.1 — Reconstruir el estado posterior al handoff del 21-11-2026.**
+## 5. Próximos pasos
 
-- Revisar el historial de commits de `hcesfort` y `hcesfort.engih2018` desde el handoff.
-- Identificar documentos nuevos o modificados que cambien el estado de tareas 12c, informes, erratas y aceptación.
-- Revisar la hoja de ruta del adaptador y los resultados de aceptación disponibles.
-- Registrar cada hito como Verificado, Pendiente o No demostrado, con enlace a evidencia.
-- No ejecutar cambios de código ni declarar pruebas ejecutadas durante esta tarea.
+1. **Render y revisión de informes reales:** el responsable ejecuta ambos informes en su entorno autorizado; después se revisan los artefactos y sus resultados, sin transferir microdatos.
+2. **Definición del quintil:** localizar documentación de la ONE que aclare la construcción y unidad de análisis de `QUINTIL`; mantenerlo abierto hasta contar con fuente.
+3. **Tabla 12c.15:** construirla a partir de los archivos de `acceptance-results/step2/`, comprobando contenido y riesgo de divulgación de celdas pequeñas. No copiar esos archivos al repositorio público.
+4. **Cierre de reproducción ENGIH:** solo cuando se hayan revisado los informes reales, aclarado la definición del quintil y completado la tabla de erratas, o documentado formalmente cualquier limitación aceptada.
+5. **Transición a validación científica independiente:** preparar revisión de decisiones metodológicas de mayor impacto; no confundirla con reproducción ni con pruebas del software.
 
-**Criterio de aceptación:** se puede señalar, para cada pendiente del handoff, el documento/commit/evidencia que demuestra su resolución o mantenerlo explícitamente abierto.
+No iniciar una nueva implementación mientras no se cierre la reproducción, salvo que la revisión encuentre un defecto que requiera una corrección justificada y trazable.
 
 ## 6. Registro de sesión
 
-- 2026-12-03: revisión inicial de README del núcleo, adaptador y análisis original, además del handoff y roadmap del núcleo.
-- 2026-12-03: se creó el repositorio público de coordinación; se verificaron su existencia y rama `main`.
-- 2026-12-03: se actualizaron este estado y el plan para reflejar el repositorio real; se añadió un README de navegación.
-- No se modificó código de los repositorios técnicos.
-- No se ejecutaron pruebas de R ni se accedió a microdatos durante esta sesión.
+- 2026-12-03: reconstrucción de estado posterior al handoff; se revisaron documentación del núcleo y del adaptador, resultados de aceptación del paso 2, roadmap y commits pertinentes.
+- Se confirmó A4 como aceptación histórica documentada: 53/53 el 2026-11-21; resultados agregados conservados en el adaptador privado.
+- Se confirmó que 12c.15 sigue pendiente: el diff de `ad5be7b` no incorpora la tabla y el roadmap vigente no la marca como completada.
+- Se registró como pendiente el render/revisión de los informes con microdatos reales y la definición documentada de `QUINTIL`.
+- Se comparó la rama del handoff con `main` y algunas ramas adicionales; la revisión de ramas no fue exhaustiva.
+- No se modificó código de los repositorios técnicos, no se ejecutaron pruebas R y no se accedió ni se copiaron microdatos durante esta revisión.
