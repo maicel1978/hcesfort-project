@@ -95,3 +95,10 @@ No iniciar una nueva implementación mientras no se cierre la reproducción, sal
 - Se contrastó la definición de quintiles de la publicación oficial ENGIH 2018 con el uso del campo `quintil` en el análisis original. La definición publicada es ingreso per cápita; la correspondencia exacta del campo aún no tiene diccionario/metadato directo.
 - Se crearon `docs/F1-DOC-1-QUINTIL-ENGIH2018.md` y `docs/SPEC-12C15-TABLA-ERRATAS.md` en el repositorio de coordinación.
 - No se modificó código de los repositorios técnicos, no se ejecutaron pruebas R y no se accedió ni se copiaron microdatos durante esta revisión.
+
+
+## Actualización de continuidad — 2026-12-03
+
+F1-DOC.2 fue investigada con el script original y búsquedas documentales públicas adicionales. **Permanece Pendiente / No demostrado**: no se encontró un diccionario público específico de ENGIH 2018 que vincule el campo `quintil` con la definición oficial. Los diccionarios de ENHOGAR y ENESIM localizados pertenecen a otras encuestas y se excluyen como evidencia.
+
+No se accedió a microdatos, no se ejecutó R y no se cambió código ni etiqueta. La siguiente acción requiere el diccionario/ficha local de variables de ENGIH 2018 o una confirmación documental de BCRD/ONE. Cuando exista, comprobar también que el valor del quintil sea constante entre los miembros de cada hogar. Véase [F1-DOC.1](docs/F1-DOC-1-QUINTIL-ENGIH2018.md) y la entrada correspondiente en la bitácora.
