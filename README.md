@@ -9,6 +9,11 @@ Este repositorio conserva el plan de trabajo, el estado verificable, la bitácor
 3. **[Estado del proyecto](ESTADO_HCESFORT.md):** qué se conoce, qué no está demostrado y cuál es el estado consolidado.
 4. **[Plan de trabajo](PLAN_HCESFORT.md):** fases, responsabilidades, método y criterios de aceptación.
 
+## Documentos de trabajo activos
+
+- [Evidencia sobre QUINTIL en ENGIH 2018](docs/F1-DOC-1-QUINTIL-ENGIH2018.md) — definición publicada y limitación pendiente sobre el campo de microdatos.
+- [Especificación de la tabla de erratas 12c.15](docs/SPEC-12C15-TABLA-ERRATAS.md) — alcance, trazabilidad y protección de datos.
+
 ## Repositorios relacionados
 
 - [hcesfort](https://github.com/maicel1978/hcesfort) — núcleo genérico del paquete R.
