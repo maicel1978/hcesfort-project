@@ -70,6 +70,50 @@ No asumir que una aplicación denominada local procesa todo localmente: comproba
 
 ---
 
+### 2026-12-03 — Continuación: cierre de F0.1 y F1-DOC.1
+
+**Estado:** F0.1 **Verificado/cerrado** en cuanto a la comparación de ramas actuales. F1-DOC.1 **Parcialmente verificado**: definición conceptual oficial confirmada; correspondencia exacta del campo pendiente.
+
+**Hechos realizados**
+- Se compararon todas las ramas actuales devueltas por GitHub contra `main`: 50 ramas de trabajo de `hcesfort` y 17 del adaptador. Ninguna tiene commits exclusivos por delante de `main`; la rama `claude/awesome-fermi-oxv0vv` es idéntica a `main` en ambos repositorios.
+- En `analisis_ENGIH2018`, `claude/intelligent-cori-3aev98` está 2 commits por delante y contiene las 21 tablas de etapas A1, su LEEME y el script exportador. El README del adaptador documenta esta rama como fuente histórica de A1 y la decisión de no fusionarla.
+- La publicación oficial del BCRD de ENGIH 2018 (marzo de 2020), pp. 52 y 62–63, define los quintiles como quintiles de ingreso corriente mensual per cápita del hogar.
+- El análisis original importa `quintil` desde `Sociodemograficas_e_ingresos.xlsx` y comenta que ya venía calculado en la encuesta (`scripts/01_import.R`, alrededor de línea 353). Sin embargo, el informe de factibilidad lo llama «quintil de gasto».
+- Se creó la nota de evidencia F1-DOC.1 y la especificación de la tabla 12c.15.
+
+**Evidencia**
+- Comparaciones de ramas: GitHub Compare API, base `main` frente a cada rama actual listada en los tres repositorios.
+- Publicación oficial ENGIH 2018: https://cdn.bancentral.gov.do/documents/estadisticas/encuesta-de-gastos-e-ingresos/documents/ENGIH_2018.pdf
+- Importación original: https://github.com/maicel1978/analisis_ENGIH2018/blob/main/scripts/01_import.R
+- Informe de factibilidad original: https://github.com/maicel1978/analisis_ENGIH2018/blob/main/reports/INFORME_factibilidad.qmd
+- A1 y procedencia de las tablas: https://github.com/maicel1978/hcesfort.engih2018/blob/main/inst/acceptance/README.md
+- Nota de quintil: [docs/F1-DOC-1-QUINTIL-ENGIH2018.md](docs/F1-DOC-1-QUINTIL-ENGIH2018.md)
+- Especificación 12c.15: [docs/SPEC-12C15-TABLA-ERRATAS.md](docs/SPEC-12C15-TABLA-ERRATAS.md)
+- Actualización del estado: https://github.com/maicel1978/hcesfort-project/commit/5374dc3a1331245d3139352ac6f2b2e5424cf35e
+
+**Límites**
+- La definición publicada como quintil de ingreso per cápita está verificada; no se localizó un diccionario/metadato que vincule expresamente el campo de microdatos `quintil` con esa definición. La correspondencia exacta queda **Pendiente**.
+- La fuente primaria pública localizada es del BCRD, que publicó los resultados y realizó el levantamiento con colaboración de la ONE; no se encontró una ficha de ONE que documente el nombre del campo.
+- No se ejecutaron pruebas R ni se accedió a microdatos.
+- La revisión de ramas cubre las ramas actuales devueltas por GitHub el 2026-12-03; no ramas eliminadas ni refs externas.
+
+**Decisiones**
+- F0.1 queda cerrado: no se encontró trabajo de desarrollo sin integrar en las ramas actuales del núcleo ni del adaptador.
+- No fusionar la rama histórica de A1 en `analisis_ENGIH2018`.
+- No etiquetar `QUINTIL` como gasto. La evidencia oficial apunta a ingreso per cápita, pero no cambiar todavía la etiqueta del adaptador hasta confirmar el vínculo exacto del campo.
+- Los informes con microdatos quedan para revisión tranquila del responsable; no pedir esa revisión ahora ni transferir microdatos.
+- La tabla 12c.15 se construirá solo en el adaptador privado y después de verificar trazabilidad y riesgo de divulgación.
+
+**Siguiente tarea prioritaria**
+- F1-DOC.2 — Confirmar el significado exacto del campo `quintil` en el archivo sociodemográfico mediante diccionario de microdatos, metadatos oficiales o confirmación documental del BCRD/ONE.
+- Criterio de finalización: evidencia directa que identifique el campo, la variable de ordenamiento y la unidad de análisis. Si no se consigue, conservar la limitación y no afirmar una correspondencia no demostrada.
+- En paralelo, preparar la extracción privada de 12c.15 conforme a [SPEC-12C15](docs/SPEC-12C15-TABLA-ERRATAS.md), sin publicar resultados hasta completar la revisión de divulgación.
+
+**Intervención del responsable**
+- Ninguna inmediata. Cuando le resulte cómodo, podrá aportar el diccionario/metadato que acompaña a `Sociodemograficas_e_ingresos.xlsx`; no es necesario compartir el archivo de microdatos.
+
+---
+
 ## Plantilla para futuras entradas
 
 ~~~markdown
