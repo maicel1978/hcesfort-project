@@ -140,3 +140,40 @@ No asumir que una aplicación denominada local procesa todo localmente: comproba
 **Intervención del responsable**
 - ...
 ~~~
+
+
+### 2026-12-03 — F1-DOC.2: búsqueda documental adicional del campo QUINTIL
+
+**Estado:** Pendiente / No demostrado. La investigación documental se amplió; no se obtuvo el vínculo directo entre el campo y la definición publicada.
+
+**Hechos realizados**
+- Releído el script original `scripts/01_import.R`: `quintil` se importa desde `Sociodemograficas_e_ingresos.xlsx`, hoja `Base`; el comentario indica que ya venía calculado en la encuesta. No hay fórmula ni definición de origen en el script.
+- Buscada documentación pública de ENGIH 2018 en catálogos y sitios de BCRD/ONE. Se confirmó nuevamente la definición de los quintiles publicados como ingreso corriente mensual per cápita del hogar.
+- Se descartaron expresamente como evidencia aplicable los diccionarios encontrados de otras encuestas ONE (ENHOGAR 2018 y ENESIM 2018): no describen el archivo ENGIH.
+- Revisada documentación del proyecto que describe la hoja sociodemográfica como registros por persona. Se identificó una comprobación pendiente importante: determinar si `quintil` es constante para todos los miembros del mismo hogar y cómo se asignó.
+
+**Evidencia**
+- Script de importación: https://github.com/maicel1978/analisis_ENGIH2018/blob/main/scripts/01_import.R
+- Publicación oficial BCRD, ENGIH 2018, secciones I.3.1.1 e I.4.1, pp. 52 y 62–63: https://cdn.bancentral.gov.do/documents/estadisticas/encuesta-de-gastos-e-ingresos/documents/ENGIH_2018.pdf
+- Diccionario ONE ENHOGAR 2018 (encuesta distinta; descartado como evidencia de ENGIH): https://www.one.gob.do/catalogo-datos/ENHOGAR/ENHOGAR-2018-Base-SPSS-PUB/Libro%20de%20c%C3%B3digos_Personas_ENH2018.htm
+- Diccionario ONE ENESIM 2018 (encuesta distinta; descartado como evidencia de ENGIH): https://www.one.gob.do/catalogo-datos/ENESIM/ENESIM18_Anonimizada/Elegidas_ENESIM18.htm
+
+**Límites**
+- No se encontró un diccionario público específico de ENGIH 2018 que documente el campo `quintil`.
+- No se accedió al archivo de microdatos ni a su diccionario local; no se ejecutó R ni se inspeccionaron valores.
+- No se demuestra la variable exacta de ordenamiento, ponderación, universo, unidad de clasificación ni asignación a personas.
+- La definición de la publicación no puede trasladarse automáticamente al campo de microdatos.
+
+**Decisiones**
+- Mantener sin cambios la etiqueta/campo en el adaptador hasta obtener evidencia directa.
+- No llamar al campo «quintil de gasto».
+- Si no aparece documentación directa, describirlo provisionalmente como «quintil suministrado en el archivo de microdatos, definición exacta no documentada» y mantener la limitación explícita.
+- No solicitar ni transferir microdatos. Si el responsable tiene el diccionario local, basta compartir el fragmento no sensible que describa el campo.
+
+**Siguiente tarea prioritaria**
+- F1-DOC.2 — Obtener evidencia documental directa del campo `quintil` en los materiales locales de entrega de ENGIH 2018 o mediante consulta documental al BCRD/ONE.
+- Criterio de finalización: identificar variable de ordenamiento, medida per cápita, unidad/población de referencia, ponderación y regla de asignación a personas/hogares. Si no existe evidencia, documentar formalmente la limitación como aceptada, sin inferir el significado.
+- En cuanto se disponga del diccionario, comprobar además que el valor es constante dentro de cada hogar; hacerlo en el entorno autorizado, sin compartir microdatos.
+
+**Intervención del responsable**
+- No se requiere compartir microdatos. Para continuar el cierre basta aportar el diccionario/ficha de variables de ENGIH 2018 que acompañó a `Sociodemograficas_e_ingresos.xlsx`, o confirmar que no se dispone de ese material y autorizar una consulta documental al BCRD/ONE.
