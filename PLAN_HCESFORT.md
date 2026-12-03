@@ -1,8 +1,8 @@
 # HCESfort — Plan de trabajo y aseguramiento
 
-**Versión:** 0.1-draft  
+**Versión:** 0.2-draft  
 **Fecha:** 2026-12-03  
-**Estado:** borrador para revisión del responsable del proyecto
+**Estado:** plan de coordinación vigente, sujeto a revisión basada en evidencia
 
 ## 1. Propósito
 
@@ -21,12 +21,12 @@ Consolidar HCESfort como software científico reproducible, mantenible y defendi
 
 ## 3. Repositorios y límites
 
-- `maicel1978/hcesfort`: núcleo genérico del paquete.
-- `maicel1978/hcesfort.engih2018`: adaptador y aceptación específica ENGIH 2018.
-- `maicel1978/analisis_ENGIH2018`: análisis original, referencia histórica y fuente para reconstruir decisiones.
-- `hcesfort-project` (propuesto): coordinación, estado, decisiones y especificaciones. No duplicará código ni datos de los otros repositorios.
+- [`maicel1978/hcesfort`](https://github.com/maicel1978/hcesfort): núcleo genérico del paquete.
+- [`maicel1978/hcesfort.engih2018`](https://github.com/maicel1978/hcesfort.engih2018): adaptador y aceptación específica ENGIH 2018.
+- [`maicel1978/analisis_ENGIH2018`](https://github.com/maicel1978/analisis_ENGIH2018): análisis original, referencia histórica y fuente para reconstruir decisiones.
+- [`maicel1978/hcesfort-project`](https://github.com/maicel1978/hcesfort-project): coordinación, estado, decisiones y especificaciones.
 
-El repositorio de coordinación se creará solo después de confirmar nombre, visibilidad y permisos. No contendrá microdatos, credenciales ni copias innecesarias de documentación existente.
+El repositorio de coordinación existe, es público y utiliza la rama `main` (verificación inicial del 2026-12-03). No duplicará código ni datos de los otros repositorios. No contendrá microdatos, credenciales, información personal sensible ni resultados cuya publicación no esté autorizada. Antes de publicar cualquier material nuevo se comprobará que puede hacerse público.
 
 ## 4. Responsabilidades
 
@@ -67,7 +67,7 @@ Ningún agente debe integrar por sí mismo un cambio en la rama estable. No se a
 ## 7. Ruta por fases
 
 ### Fase 0 — Reconstrucción y congelación del estado
-Inventariar documentos y evidencias de los tres repositorios; identificar commits, ramas, resultados, decisiones y cambios posteriores al último handoff. No modificar código.
+Inventariar documentos y evidencias de los tres repositorios técnicos; identificar commits, ramas, resultados, decisiones y cambios posteriores al último handoff. No modificar código.
 
 **Salida:** estado de partida verificable y lista priorizada de incertidumbres.
 
