@@ -1,12 +1,13 @@
 # HCESfort — Coordinación del proyecto
 
-Este repositorio conserva el plan de trabajo, el estado verificable y las instrucciones de continuidad del proyecto HCESfort.
+Este repositorio conserva el plan de trabajo, el estado verificable, la bitácora y las instrucciones de continuidad del proyecto HCESfort.
 
 ## Por dónde empezar
 
-1. **[Estado del proyecto](ESTADO_HCESFORT.md):** qué se conoce, qué no está demostrado y cuál es la siguiente tarea.
-2. **[Plan de trabajo](PLAN_HCESFORT.md):** fases, responsabilidades, método de trabajo y criterios de aceptación.
-3. **[Inicio de nueva sesión](INICIO_NUEVA_SESION.md):** contexto mínimo y reglas para continuar el trabajo sin depender de una conversación concreta.
+1. **[Inicio de nueva sesión](INICIO_NUEVA_SESION.md):** protocolo obligatorio para retomar el trabajo sin depender de una conversación concreta.
+2. **[Bitácora operativa](BITACORA_HCESFORT.md):** registro cronológico; identifica la última tarea terminada y la siguiente tarea prioritaria.
+3. **[Estado del proyecto](ESTADO_HCESFORT.md):** qué se conoce, qué no está demostrado y cuál es el estado consolidado.
+4. **[Plan de trabajo](PLAN_HCESFORT.md):** fases, responsabilidades, método y criterios de aceptación.
 
 ## Repositorios relacionados
 
@@ -23,4 +24,4 @@ Este repositorio conserva el plan de trabajo, el estado verificable y las instru
 - Los estados se clasifican como **Verificado**, **Pendiente** o **No demostrado**.
 - Este repositorio es público: **no subir microdatos, credenciales, información personal sensible ni resultados cuya publicación no esté autorizada**.
 
-El repositorio de coordinación no sustituye la documentación técnica de los repositorios del paquete y del adaptador; los enlaza y mantiene el contexto común del proyecto.
+Este repositorio no sustituye la documentación técnica del paquete y del adaptador; mantiene el contexto común y permite retomar el trabajo.
