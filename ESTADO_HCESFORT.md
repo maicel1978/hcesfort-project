@@ -1,6 +1,6 @@
 # HCESfort — Estado del proyecto
 
-**Corte inicial:** 2026-12-03  
+**Corte:** 2026-12-03  
 **Estado global:** Reconstrucción inicial; no es una certificación de estabilidad ni de validez científica.
 
 ## 1. Mapa de repositorios
@@ -10,9 +10,17 @@
 | [hcesfort](https://github.com/maicel1978/hcesfort) | Núcleo R genérico | Público | README lo declara experimental y previo a primera versión. |
 | [hcesfort.engih2018](https://github.com/maicel1978/hcesfort.engih2018) | Adaptador y aceptación ENGIH 2018 | Privado | Las pruebas de aceptación requieren `ENGIH2018_DATA`; se omiten en CI si no está configurada. |
 | [analisis_ENGIH2018](https://github.com/maicel1978/analisis_ENGIH2018) | Análisis original | Público | Referencia histórica, fuente de decisiones y comparador; no es verdad metodológica automática. |
-| `hcesfort-project` | Coordinación | No creado/verificado | Repositorio propuesto; confirmar antes de crear. |
+| [hcesfort-project](https://github.com/maicel1978/hcesfort-project) | Coordinación | Público | Repositorio creado; rama `main`. Contiene plan, estado e instrucciones de continuidad. |
+
+La visibilidad y la rama del repositorio de coordinación se comprobaron el 2026-12-03. La visibilidad pública exige revisar cuidadosamente cualquier contenido nuevo antes de publicarlo.
 
 ## 2. Hechos comprobados en esta revisión
+
+### Repositorio de coordinación
+- Existe en GitHub como `maicel1978/hcesfort-project`.
+- La rama observada es `main`.
+- Antes de esta actualización contenía `PLAN_HCESFORT.md`, `ESTADO_HCESFORT.md` e `INICIO_NUEVA_SESION.md`.
+- Esta actualización corrige la referencia obsoleta a que el repositorio estaba por crear y añade un README de navegación.
 
 ### Núcleo
 - El README describe HCESfort como paquete experimental, anterior a su primera liberación y pendiente de revisión externa.
@@ -84,6 +92,8 @@ Fuente:
 
 ## 6. Registro de sesión
 
-- 2026-12-03: se recuperaron README del núcleo, adaptador y análisis original, además del handoff y roadmap del núcleo.
-- No se modificó ningún repositorio.
-- No se ejecutaron pruebas de R ni se accedió a microdatos.
+- 2026-12-03: revisión inicial de README del núcleo, adaptador y análisis original, además del handoff y roadmap del núcleo.
+- 2026-12-03: se creó el repositorio público de coordinación; se verificaron su existencia y rama `main`.
+- 2026-12-03: se actualizaron este estado y el plan para reflejar el repositorio real; se añadió un README de navegación.
+- No se modificó código de los repositorios técnicos.
+- No se ejecutaron pruebas de R ni se accedió a microdatos durante esta sesión.
